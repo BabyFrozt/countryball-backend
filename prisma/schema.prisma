@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Location {
+  id        Int      @id @default(autoincrement())
+  city      String
+  spot      String
+  reward    Float
+  lat       Float
+  lng       Float
+  img       String
+  claimed   Boolean  @default(false)
+  claimedBy String?
+  createdAt DateTime @default(now())
+}
+
+model Claim {
+  id         Int      @id @default(autoincrement())
+  locationId Int
+  wallet     String
+  status     String   @default("pending")
+  videoUrl   String?
+  createdAt  DateTime @default(now())
+}
+
+model Wallet {
+  id        Int      @id @default(autoincrement())
+  address   String   @unique
+  balance   Float    @default(0)
+  createdAt DateTime @default(now())
+}
